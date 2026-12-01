@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.11.1
+
+- **Kimai plugin.** The `.pbw` now carries a plugin for the Pebble app 2.0: a
+  `kimai/timer` source (activity, project, elapsed time, today's total) to show
+  as a complication on any watchface, and actions to stop the timer or restart
+  the last entry from Index. It reads the server and token you already set.
+  When a watchface asks for icons, the source sends an orange stopwatch.
+- **Permissions.** PebbleKimai moved to `manifestVersion` 2 and declares
+  Internet. Your server's address is asked for once, on the first request.
+
 ## 2.10.0
 
 - **Pebble Round 2 (gabbro) and Pebble 2 Duo (flint).** On round screens the

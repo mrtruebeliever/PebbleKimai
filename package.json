@@ -1,7 +1,7 @@
 {
   "name": "pebblekimai",
   "author": "mrtruebeliever",
-  "version": "2.10.0",
+  "version": "2.11.1",
   "license": "MIT",
   "keywords": ["pebble-app"],
   "private": true,
@@ -112,6 +112,79 @@
           "file": "fonts/Rajdhani-Bold.ttf",
           "characterRegex": "[0-9: ]",
           "compatibility": "2.7"
+        }
+      ]
+    },
+    "manifestVersion": 2,
+    "usesPermissions": [
+      {
+        "name": "Internet",
+        "reason": "Talks to your own Kimai server (asked once for its address).",
+        "required": true
+      }
+    ],
+    "plugin": {
+      "description": "Your running Kimai timer: activity, project, elapsed time and today's total, for complications and Index. Actions to stop the timer or restart the last entry.",
+      "script": "src/plugin/index.js",
+      "sources": [
+        {
+          "category": "kimai",
+          "items": [
+            "timer"
+          ],
+          "properties": {
+            "activity": [
+              "shortText",
+              "longText"
+            ],
+            "project": [
+              "shortText",
+              "longText"
+            ],
+            "elapsed": [
+              "shortText",
+              "numericValue"
+            ],
+            "today": [
+              "shortText",
+              "numericValue"
+            ],
+            "started": [
+              "timestamp"
+            ],
+            "running": [
+              "boolean"
+            ],
+            "icon": [
+              "icon"
+            ]
+          },
+          "supportsMultiple": false,
+          "suggestedRefreshIntervalSec": 60
+        }
+      ],
+      "actions": [
+        {
+          "name": "stop_timer",
+          "description": "Stop the running Kimai timer",
+          "parameters": {
+            "type": "object",
+            "properties": {}
+          },
+          "targets": [
+            "kimai/timer"
+          ]
+        },
+        {
+          "name": "restart_last",
+          "description": "Start the last Kimai activity again on its project",
+          "parameters": {
+            "type": "object",
+            "properties": {}
+          },
+          "targets": [
+            "kimai/timer"
+          ]
         }
       ]
     }

@@ -69,6 +69,25 @@ Note: the phone must be able to reach your Kimai instance (same network or
 exposed via reverse proxy/VPN). Plain `http://` may be blocked by the phone OS;
 prefer HTTPS with a real certificate.
 
+## Plugin (Pebble app 2.0)
+
+PebbleKimai ships a plugin in the same `.pbw` (`src/plugin/index.js`). It runs
+in the Pebble app only when something reads from it, and uses the server URL
+and API token the settings page saved.
+
+- **Source `kimai/timer`**, refreshed every minute: `activity` and `project`
+  (short and long text), `elapsed` (`1:42`, or minutes), `today` (total tracked
+  today), `started` (timestamp) and `running` (boolean). Pick any of them as a
+  complication under Settings → Plugins → Complications, and it shows on every
+  watchface that supports complications.
+- **Actions** for Index and other apps: `stop_timer` stops whatever runs,
+  `restart_last` starts the latest entry again on its own project.
+
+Because the server is your own, its address can't be declared in advance: the
+first request asks once to allow it (Pebble app → PebbleKimai's permissions).
+The plugin needs `manifestVersion` 2, so the app asks this once too after the
+update.
+
 ## Build
 
 ```bash
@@ -96,6 +115,7 @@ Build a size-optimized store `.pbw`: `python3 tools/release.py`.
   arrays, project list, active + last-activity context, timer state), `config`
   (AppMessage protocol + persisted settings), `i18n` (five-language string
   table), `toast` (error popups).
+- `src/plugin/` — the plugin: the `kimai/timer` source and two actions.
 - `src/pkjs/` — phone companion: Kimai REST calls, project + activity streaming,
   timer reconciliation, Clay settings page (`i18n.js`).
 
