@@ -39,6 +39,11 @@ FEATURES
   (Pebble Time 2). List rows follow your watch's text size.
 • Available in English, Nederlands, Français, Deutsch and Español — on the watch
   and in the settings — following your watch language or set manually.
+• Kimai on your watchface (Pebble app 2.0): PebbleKimai brings a plugin
+  with your running timer — activity, project, elapsed time and today's
+  total. Pick it under Settings → Plugins → Complications and any watchface
+  that shows complications displays it, with a stopwatch icon. Its actions
+  stop the timer or restart your last entry.
 • Privacy: your API token stays on the phone and is never sent to the watch.
 
 SETUP
@@ -48,7 +53,13 @@ SETUP
    more than one). You can change both on the watch anytime.
 
 Your phone needs network access to your Kimai instance (same network, or via a
-reverse proxy / VPN). HTTPS with a valid certificate is recommended.
+reverse proxy / VPN). HTTPS with a valid certificate is recommended. The Pebble
+app asks once to allow your server's address: since it is your own, it can't be
+declared in advance.
+
+WHAT'S NEW IN 2.11
+A plugin for the Pebble app 2.0: your running Kimai timer as a complication on
+any watchface, and actions to stop it or restart your last entry.
 
 Works on Pebble Time / Time 2 (Basalt, Chalk, Emery), the Pebble Round 2
 (Gabbro), the Pebble 2 Duo (Flint) and the Aplite and Diorite platforms.
