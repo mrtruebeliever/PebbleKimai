@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Generates the hero's two status icons (20x20, black on transparent).
+"""Generates the hero's icons (black on transparent): two of 20x20, one of 24x24.
 
   resources/images/status_running.png   clock face  -> a timer is running
   resources/images/status_last.png      history arc -> this is what ran last
+  resources/images/recent.png           list + clock -> button for the recent activities
 
 Supersampled and downsampled for clean edges, like tools/gen_icon.py. Run from
 the project root inside the icon venv:
@@ -56,8 +57,29 @@ def last():
     return img
 
 
-for name, fn in (("status_running", running), ("status_last", last)):
-    img = fn().resize((W, W), Image.LANCZOS)
+def recent():
+    """A list with a clock on it: the activities of a while ago. 24x24."""
+    img = Image.new("RGBA", (24 * SS, 24 * SS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+
+    def box(x0, y0, x1, y1, fill=INK):
+        d.rectangle([x0 * SS, y0 * SS, x1 * SS - 1, y1 * SS - 1], fill=fill)
+
+    for y, end in ((3, 21), (9, 21), (15, 9)):
+        box(1, y, 3, y + 2)
+        box(5, y, end, y + 2)
+    cx, cy, r = 17 * SS, 16.5 * SS, 6.5 * SS
+    gap = 1.6 * SS
+    d.ellipse([cx - r - gap, cy - r - gap, cx + r + gap, cy + r + gap], fill=(0, 0, 0, 0))
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=INK, width=2 * SS)
+    box(16, 13, 18, 18)
+    box(16, 16, 20, 18)
+    return img
+
+
+for name, fn in (("status_running", running), ("status_last", last), ("recent", recent)):
+    img = fn()
+    img = img.resize((img.width // SS, img.height // SS), Image.LANCZOS)
     path = "resources/images/%s.png" % name
     img.save(path)
     print("wrote", path)

@@ -1,4 +1,5 @@
 #include "toast.h"
+#include "appearance.h"
 
 #define TOAST_MS 2000
 
@@ -19,6 +20,9 @@ static void window_load(Window *window) {
   GRect b = layer_get_bounds(root);
   s_text = text_layer_create(GRect(8, b.size.h / 2 - 30, b.size.w - 16, 60));
   text_layer_set_font(s_text, fonts_get_system_font(FONT_KEY_GOTHIC_24_BOLD));
+  window_set_background_color(window, color_bg());
+  text_layer_set_background_color(s_text, color_bg());
+  text_layer_set_text_color(s_text, color_fg());
   text_layer_set_text_alignment(s_text, GTextAlignmentCenter);
   text_layer_set_text(s_text, s_buf);
   layer_add_child(root, text_layer_get_layer(s_text));

@@ -4,6 +4,8 @@ var LANGS = ['en', 'nl', 'fr', 'de', 'es'];
 
 var L = {
   en: {
+    bg_label: 'Background', bg_light: 'Light', bg_dark: 'Dark', bg_watch: 'Follow the watch',
+    bg_desc: 'Follow the watch: light or dark as its own Dark Mode (Settings > Themes on the watch). Needs PebbleOS 4.47; on an older watch the background stays light.',
     server_heading: 'Kimai server', url_label: 'Server URL',
     token_label: 'API token',
     token_desc: 'Create one in Kimai under your user profile > API Access. It stays on your phone only and is never sent to the watch.',
@@ -17,6 +19,8 @@ var L = {
     save: 'Save'
   },
   nl: {
+    bg_label: 'Achtergrond', bg_light: 'Licht', bg_dark: 'Donker', bg_watch: 'Volg het horloge',
+    bg_desc: 'Volg het horloge: licht of donker zoals de Dark Mode van het horloge zelf (Settings > Themes op het horloge). Kan vanaf PebbleOS 4.47; op een ouder horloge blijft de achtergrond licht.',
     server_heading: 'Kimai-server', url_label: 'Server-URL',
     token_label: 'API-token',
     token_desc: 'Maak er een aan in Kimai onder je gebruikersprofiel > API-toegang. De token blijft alleen op je telefoon en wordt nooit naar het horloge gestuurd.',
@@ -30,6 +34,8 @@ var L = {
     save: 'Opslaan'
   },
   fr: {
+    bg_label: 'Arrière-plan', bg_light: 'Clair', bg_dark: 'Sombre', bg_watch: 'Suivre la montre',
+    bg_desc: 'Suivre la montre : clair ou sombre selon son propre Dark Mode (Settings > Themes sur la montre). Demande PebbleOS 4.47 ; sur une montre plus ancienne, le fond reste clair.',
     server_heading: 'Serveur Kimai', url_label: 'URL du serveur',
     token_label: 'Jeton API',
     token_desc: 'Créez-en un dans Kimai sous votre profil > Accès API. Il reste uniquement sur votre téléphone et n\'est jamais envoyé à la montre.',
@@ -43,6 +49,8 @@ var L = {
     save: 'Enregistrer'
   },
   de: {
+    bg_label: 'Hintergrund', bg_light: 'Hell', bg_dark: 'Dunkel', bg_watch: 'Wie die Uhr',
+    bg_desc: 'Wie die Uhr: hell oder dunkel nach ihrem eigenen Dark Mode (Settings > Themes auf der Uhr). Braucht PebbleOS 4.47; auf einer älteren Uhr bleibt der Hintergrund hell.',
     server_heading: 'Kimai-Server', url_label: 'Server-URL',
     token_label: 'API-Token',
     token_desc: 'Erstelle einen in Kimai unter deinem Benutzerprofil > API-Zugriff. Er bleibt nur auf deinem Telefon und wird nie an die Uhr gesendet.',
@@ -56,6 +64,8 @@ var L = {
     save: 'Speichern'
   },
   es: {
+    bg_label: 'Fondo', bg_light: 'Claro', bg_dark: 'Oscuro', bg_watch: 'Seguir el reloj',
+    bg_desc: 'Seguir el reloj: claro u oscuro según su propio Dark Mode (Settings > Themes en el reloj). Requiere PebbleOS 4.47; en un reloj más antiguo, el fondo queda claro.',
     server_heading: 'Servidor Kimai', url_label: 'URL del servidor',
     token_label: 'Token de API',
     token_desc: 'Crea uno en Kimai en tu perfil de usuario > Acceso API. Permanece solo en tu teléfono y nunca se envía al reloj.',
@@ -99,10 +109,22 @@ function buildConfig(langIdx, projects, customers, snap) {
           { label: 'Deutsch', value: '3' },
           { label: 'Español', value: '4' }
         ] },
+      { type: 'select', messageKey: 'BACKGROUND', label: s.bg_label,
+        defaultValue: String(snap.background || 0),
+        options: [
+          { label: s.bg_light, value: '0' },
+          { label: s.bg_dark, value: '1' },
+          { label: s.bg_watch, value: '2' }
+        ], description: s.bg_desc },
       { type: 'toggle', messageKey: 'TIMER_SOUND', label: s.sound_label,
         defaultValue: !!snap.timerSound, description: s.sound_desc }
     ] }
   ];
+
+  // The first Pebble has no memory left for a dark background (src/c/appearance.h).
+  if (snap.noBackground) {
+    items[2].items = items[2].items.filter(function (i) { return i.messageKey !== 'BACKGROUND'; });
+  }
 
   if (projects && projects.length) {
     var projOptions = [{ label: s.project_first, value: '' }].concat(

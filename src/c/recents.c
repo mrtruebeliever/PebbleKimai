@@ -126,6 +126,14 @@ void recents_handle_touch(const TouchEvent *event) {
 
 // --- Window ------------------------------------------------------------------
 
+// The colours of the background setting; again whenever it may have changed.
+static void apply_colors(void) {
+  if (s_window) window_set_background_color(s_window, color_bg());
+  if (!s_menu) return;
+  menu_layer_set_normal_colors(s_menu, color_bg(), color_fg());
+  menu_layer_set_highlight_colors(s_menu, theme_highlight_bg(), theme_row_fg(true));
+}
+
 static void window_load(Window *window) {
   Layer *root = window_get_root_layer(window);
   GRect b = layer_get_bounds(root);
@@ -138,8 +146,7 @@ static void window_load(Window *window) {
     .draw_row = draw_row,
     .select_click = select_click,
   });
-  menu_layer_set_normal_colors(s_menu, GColorWhite, GColorBlack);
-  menu_layer_set_highlight_colors(s_menu, theme_highlight_bg(), theme_row_fg(true));
+  apply_colors();
   menu_layer_set_click_config_onto_window(s_menu, window);
   // Let the system drive this menu when the bridge is available.
   (void)window_set_touch_bridge_disabled(window, !touch_nav_bridge_active());
@@ -150,6 +157,7 @@ static void window_load(Window *window) {
 }
 
 static void window_appear(Window *window) {
+  apply_colors();
   touch_nav_set_settled_handler(touch_settled);
   header_bar_set_active(s_header, false);
   header_bar_set_title(i18n(STR_RECENT));
@@ -167,7 +175,7 @@ void recents_push(void) {
   data_set_recent_load_state(data_recent_count() > 0 ? LOAD_OK : LOAD_LOADING);
   config_request_recents();              // always refresh; the list shows what it has
   s_window = window_create();
-  window_set_background_color(s_window, GColorWhite);
+  window_set_background_color(s_window, color_bg());
   window_set_window_handlers(s_window, (WindowHandlers){
     .load = window_load,
     .appear = window_appear,
@@ -178,5 +186,6 @@ void recents_push(void) {
 
 void recents_reload(void) {
   if (!s_window || !s_menu) return;      // only when open
+  apply_colors();
   menu_layer_reload_data(s_menu);
 }

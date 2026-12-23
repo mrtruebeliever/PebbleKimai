@@ -4,6 +4,12 @@ var buildConfig = i18n.buildConfig;
 var keys = require('message_keys');
 
 // LANG stores the raw setting: '255' = Automatic (follow watch locale), or '0'..'4'.
+// Background on the watch: 0=light (default), 1=dark, 2=as the watch (mirrors appearance.h).
+function getBackground() { return parseInt(localStorage.getItem('BACKGROUND'), 10) || 0; }
+function isFirstPebble() {
+  var w = Pebble.getActiveWatchInfo && Pebble.getActiveWatchInfo();
+  return !!w && w.platform === 'aplite';
+}
 function getTimerSound() { return localStorage.getItem('TIMER_SOUND') === '1'; }
 function getLangRaw() { var v = localStorage.getItem('LANG'); return (v == null || v === '') ? '255' : v; }
 // Language to render the settings page in (Automatic falls back to English).
@@ -498,6 +504,8 @@ function settingsSnapshot() {
     token: getToken(),
     langRaw: getLangRaw(),
     timerSound: getTimerSound(),
+    background: getBackground(),
+    noBackground: isFirstPebble(),
     defProject: String(getDefProject() || ''),
     defCustomer: String(getDefCustomer() || '')
   };
@@ -546,6 +554,7 @@ Pebble.addEventListener('webviewclosed', function (e) {
   var lang = parseInt(pick('LANGUAGE'), 10);
   if (isNaN(lang)) { lang = 255; }  // 255 = Automatic (follow watch locale)
   var timerSound = !!pick('TIMER_SOUND');
+  var background = parseInt(pick('BACKGROUND'), 10) || 0;
   // Token value is never logged.
   console.log('webviewclosed: urlSet=' + !!url + ' tokenLen=' + token.length +
               ' defProject=' + defProject + ' defCustomer=' + defCustomer + ' lang=' + lang);
@@ -553,6 +562,7 @@ Pebble.addEventListener('webviewclosed', function (e) {
   localStorage.setItem('KIMAI_URL', url);
   localStorage.setItem('KIMAI_TOKEN', token);
   localStorage.setItem('LANG', String(lang));
+  localStorage.setItem('BACKGROUND', String(background));
   localStorage.setItem('TIMER_SOUND', timerSound ? '1' : '0');
   localStorage.setItem('DEF_PROJECT', String(defProject || ''));
   localStorage.setItem('DEF_CUSTOMER', String(defCustomer || ''));
@@ -561,6 +571,7 @@ Pebble.addEventListener('webviewclosed', function (e) {
   // 0 (="first/all") is intentionally sent so the watch can ignore it.
   var msg = {};
   msg[keys.LANGUAGE] = lang;
+  msg[keys.BACKGROUND] = background;
   msg[keys.TIMER_SOUND] = timerSound ? 1 : 0;
   msg[keys.DEFAULT_PROJECT] = defProject;
   msg[keys.DEFAULT_CUSTOMER] = defCustomer;

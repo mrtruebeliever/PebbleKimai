@@ -11,24 +11,27 @@ the header bar; the Kimai server is always the source of truth.
 - **Hero start screen**: the project in bold above the activity name (over two lines when it is long), a big ticking elapsed time
   and the customer in bold at the bottom, with a status icon in the bottom-right
   corner — or, when idle, the last activity with a one-press **Start again**.
-  Tapping the elapsed time stops the timer (after confirming). The project shown while a timer runs is the one
+  With a touchscreen, buttons at the bottom of the screen do the same. The project shown while a timer runs is the one
   that timesheet is booked on; picking another project mid-run adds a **Next:**
   line, since it only applies to the next entry. Down/Select jump into the
   activity list; long-press Select stops (or refreshes).
-- **Recent activities**: long-press Down (or tap the status icon) for the last
+- **Recent activities**: long-press Down (or tap the list-and-clock button) for the last
   five activities that ran, across every project, each with its own project.
   Picking one books on that project and selects it on the watch.
-- **Touchscreen** on Pebble Time 2: the lists, pickers and confirmations use the
+- **Touchscreen** on Pebble Time 2 and Round 2: the lists, pickers and confirmations use the
   watch's own touch navigation, so scrolling, tapping a row and swiping right to
   go back feel like every other menu. The start screen is a card rather than a
-  menu, so it maps taps to what they point at: status icon = recent activities,
-  project line = project picker, elapsed time = stop (with confirmation), call
-  to action = start again, anywhere else = the activity list. The physical
+  menu, with its own buttons: a large one to stop (with confirmation) or start
+  again, a small one for the recent activities. The project line opens the
+  project picker, the customer line the customer picker, the header does nothing, and a tap anywhere else or a swipe up
+  opens the activity list. With touch switched off, the start screen shows no
+  buttons but a status icon in the corner. The physical
   buttons keep working everywhere; on firmware older than 4.33.2 the app falls
   back to its own touch handling, since the system bridge crashes there.
 - **Active-project row** at the top of the list: tap it to pick the project new timesheets
-  are booked on; long-press it to pick a **customer** (the project list then
-  filters to that customer). Your latest choice is remembered on the watch.
+  are booked on. The first row there, **Other customer...**, picks a **customer**
+  (the project list then filters to that customer); so does a long press on the
+  project row, or on Up on the start screen. Your latest choice is remembered on the watch.
 - List of the **global activities** plus any activities bound to the active
   project — the project's own activities surface on top (globals dimmed
   below), each group ordered by most time tracked in the last 90 days.
@@ -42,6 +45,8 @@ the header bar; the Kimai server is always the source of truth.
   ticking on after the app closes (not on aplite).
 - **Green backlight while a timer runs** *(Pebble Time 2)* — the colour
   backlight turns green until the timer stops or the app closes.
+- **Background** — light, dark, or following the watch's own Dark Mode (PebbleOS 4.47 and later;
+  `darkmode.c` tells how).
 - List rows follow the watch's **text size** (Settings → Display → Text size).
 - Optimistic UI: the timer starts ticking immediately, then reconciles with the
   server's `GET /api/timesheets/active` state (elapsed time is always recomputed

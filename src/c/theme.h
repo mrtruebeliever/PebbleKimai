@@ -1,5 +1,6 @@
 #pragma once
 #include <pebble.h>
+#include "appearance.h"
 
 // Kimai-ish green accent, used for the header bar and highlight rows.
 #define ACCENT_HEX 0x55AA00
@@ -7,19 +8,19 @@
 static inline GColor theme_accent(void) { return GColorFromHEX(ACCENT_HEX); }
 
 // On black-and-white screens the green would dither to a grey mesh under the
-// text, so bars are white there and the selected row is black with white text.
+// text, so bars are white there and the selected row takes the text colour, inverted.
 static inline GColor theme_bar_bg(void) { return PBL_IF_COLOR_ELSE(theme_accent(), GColorWhite); }
-static inline GColor theme_highlight_bg(void) { return PBL_IF_COLOR_ELSE(theme_accent(), GColorBlack); }
+static inline GColor theme_highlight_bg(void) { return PBL_IF_COLOR_ELSE(theme_accent(), color_fg()); }
 static inline GColor theme_row_fg(bool hl) {
-  return PBL_IF_COLOR_ELSE(GColorBlack, hl ? GColorWhite : GColorBlack);
+  return hl ? PBL_IF_COLOR_ELSE(GColorBlack, color_bg()) : color_fg();
 }
 // The context line above a row's name: grey when not selected (colour only).
 static inline GColor theme_row_sub(bool hl) {
-  return PBL_IF_COLOR_ELSE(hl ? GColorBlack : GColorDarkGray, theme_row_fg(hl));
+  return hl ? theme_row_fg(true) : color_dim();
 }
 // The left-edge marker of the active project / running activity.
 static inline GColor theme_marker(bool hl) {
-  return PBL_IF_COLOR_ELSE(hl ? GColorBlack : theme_accent(), hl ? GColorWhite : GColorBlack);
+  return hl ? theme_row_fg(true) : PBL_IF_COLOR_ELSE(theme_accent(), color_fg());
 }
 
 // The watch's text size (Settings → Display), as a step from this screen's

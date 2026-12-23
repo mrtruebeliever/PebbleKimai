@@ -10,7 +10,7 @@ Start, stop and switch Kimai time tracking from your Pebble. Recent activities i
 PebbleKimai puts your self-hosted Kimai time tracking on your wrist. The home
 screen is a card: the project you are booking on, the activity you are on, and
 a big ticking elapsed time — or, when idle, your last activity with a one-press
-"Start again". Tap the time to stop, long-press Down for the activities you ran
+"Start again". Tap Stop when you are done, long-press Down for the activities you ran
 recently, or open the full list to start something else. The Kimai server always
 stays the source of truth.
 
@@ -20,13 +20,13 @@ FEATURES
 • Recent activities — one long press shows the last five activities you ran,
   across every project. Picking one books it on its own project and selects
   that project on the watch, so an activity bound to another project just works.
-• Touchscreen on Pebble Time 2, using the watch's own touch navigation: tap a
+• Touchscreen on Pebble Time 2 and Round 2, using the watch's own touch navigation: tap a
   row to start/stop/switch, swipe right to go back — the same feel as every
-  other menu on the watch. On the start screen, each part does what it shows:
-  tap the elapsed time to stop, the project to change it, the icon for your
-  recent activities. Physical buttons keep working everywhere.
+  other menu on the watch. The start screen has a large button to stop or start
+  again and a small one for your recent activities; tap the project to change
+  it. Physical buttons keep working everywhere.
 • Active-project row on the watch — tap to choose the project time is booked on;
-  long-press to choose a customer, and the project list filters to that customer.
+  "Other customer..." on top leads to the projects of your other customers.
   Your latest choice is remembered on the watch.
 • Shows your global activities plus the activities bound to the active project.
 • One press to start when idle. Stop and switch each ask for a single
@@ -37,6 +37,7 @@ FEATURES
 • The running timer in the app list, ticking on after the app closes.
 • Optional tones on start and stop, and a green backlight while a timer runs
   (Pebble Time 2). List rows follow your watch's text size.
+• Light or dark background, or follow the Dark Mode of the watch (PebbleOS 4.47+).
 • Available in English, Nederlands, Français, Deutsch and Español — on the watch
   and in the settings — following your watch language or set manually.
 • Kimai on your watchface (Pebble app 2.0): PebbleKimai brings a plugin

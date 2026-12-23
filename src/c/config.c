@@ -1,4 +1,5 @@
 #include "config.h"
+#include "appearance.h"
 #include "data.h"
 #include "i18n.h"
 
@@ -245,6 +246,8 @@ void config_inbox_received(DictionaryIterator *iter, void *context) {
     persist_write_int(PERSIST_LANG, v);
     s_lang = resolve_lang(v);
   }
+
+  if ((t = dict_find(iter, MESSAGE_KEY_BACKGROUND))) { appearance_set(tuple_int(t)); }
 
   if ((t = dict_find(iter, MESSAGE_KEY_TIMER_SOUND))) {
     s_timer_sound = tuple_int(t) != 0;

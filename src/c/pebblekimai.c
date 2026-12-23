@@ -1,5 +1,6 @@
 #include <pebble.h>
 #include "config.h"
+#include "appearance.h"
 #include "data.h"
 #include "glance.h"
 #include "activity_list.h"
@@ -44,9 +45,10 @@ static void outbox_failed(DictionaryIterator *iter, AppMessageResult reason, voi
 
 // One app-wide subscription powers the touch sensor; events go to the window on
 // top. The system navigation bridge crashes the app on firmware 4.33.1 — see the
-// note in init(). Only the Time 2 has a touchscreen; on the other platforms the
-// touch API is a no-op macro, which would leave this handler unreferenced.
-#ifdef PBL_PLATFORM_EMERY
+// note in init(). Only the Time 2 and the Round 2 have a touchscreen; on the
+// other platforms the touch API is a no-op macro, which would leave this handler
+// unreferenced.
+#ifdef PBL_TOUCH
 static void touch_dispatch(const TouchEvent *event, void *context) {
   // The hero is never bridged (it is a card, not a menu), so it always reads the
   // raw stream. Everything else is the system's job whenever the bridge is on —
@@ -73,6 +75,7 @@ static bool firmware_has_touch_bridge(void) {
 
 static void init(void) {
   config_load();            // language + persisted active project/customer
+  appearance_init(PERSIST_BACKGROUND, on_data_changed);
   header_bar_init();
 
   data_set_stall_callback(on_data_changed);
@@ -81,10 +84,16 @@ static void init(void) {
   app_message_register_inbox_received(config_inbox_received);
   app_message_register_inbox_dropped(inbox_dropped);
   app_message_register_outbox_failed(outbox_failed);
+#ifdef PBL_PLATFORM_APLITE
+  // 24 KB for everything: buffers for the longest messages there are (a project
+  // or a recent activity in, 240 bytes at most; two numbers out), and no more.
+  app_message_open(320, 128);
+#else
   app_message_open(1024, 256);
+#endif
 
   window_stack_push(hero_window(), true);
-#ifdef PBL_PLATFORM_EMERY
+#ifdef PBL_TOUCH
   // Order matters: the windows read the flag when they load.
   touch_nav_set_bridge_active(firmware_has_touch_bridge());
   if (touch_nav_bridge_active()) { app_touch_navigation_enable(true); }

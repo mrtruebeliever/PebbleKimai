@@ -126,7 +126,7 @@ static void draw_row(GContext *ctx, const Layer *cell, MenuIndex *idx, void *con
 
   // Never dim the selected row: DarkGray on the KellyGreen highlight is a
   // poor pair, and it lands on the row the user is about to act on.
-  graphics_context_set_text_color(ctx, (dim && !selected) ? GColorDarkGray : theme_row_fg(selected));
+  graphics_context_set_text_color(ctx, (dim && !selected) ? appearance_dark() ? GColorLightGray : GColorDarkGray : theme_row_fg(selected));
   const int16_t name_h = 24 + theme_name_grow();
   graphics_draw_text(ctx, a->name, theme_name_font(),
                      GRect(b.origin.x + 10, running ? 2 : (b.size.h - name_h) / 2, b.size.w - 16, name_h),
@@ -253,6 +253,14 @@ void activity_list_handle_touch(const TouchEvent *event) {
   }
 }
 
+// The colours of the background setting; again whenever it may have changed.
+static void apply_colors(void) {
+  if (s_window) window_set_background_color(s_window, color_bg());
+  if (!s_menu) return;
+  menu_layer_set_normal_colors(s_menu, color_bg(), color_fg());
+  menu_layer_set_highlight_colors(s_menu, theme_highlight_bg(), theme_row_fg(true));
+}
+
 static void window_load(Window *window) {
   Layer *root = window_get_root_layer(window);
   GRect b = layer_get_bounds(root);
@@ -266,7 +274,7 @@ static void window_load(Window *window) {
     .select_click = select_click,
     .select_long_click = select_long_click,
   });
-  menu_layer_set_highlight_colors(s_menu, theme_highlight_bg(), theme_row_fg(true));
+  apply_colors();
   menu_layer_set_click_config_onto_window(s_menu, window);
   // Let the system drive this menu when the bridge is available. (void): on
   // platforms without touch the SDK stubs this out as a bare (0).
@@ -278,6 +286,7 @@ static void window_load(Window *window) {
 }
 
 static void window_appear(Window *window) {
+  apply_colors();
   touch_nav_set_settled_handler(touch_settled);
   header_bar_set_active(s_header, true);   // list header shows the ticking elapsed
   s_shown = true;
@@ -313,6 +322,7 @@ Window *activity_list_window(void) {
 
 void activity_list_reload(void) {
   if (s_menu) {
+    apply_colors();
     menu_layer_reload_data(s_menu);
   }
   header_bar_refresh();

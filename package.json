@@ -1,7 +1,7 @@
 {
   "name": "pebblekimai",
   "author": "mrtruebeliever",
-  "version": "2.11.1",
+  "version": "2.13.0",
   "license": "MIT",
   "keywords": ["pebble-app"],
   "private": true,
@@ -67,7 +67,8 @@
       "RECENT_NAME",
       "RECENT_PROJECT_ID",
       "RECENT_PROJECT_NAME",
-      "TIMER_SOUND"
+      "TIMER_SOUND",
+      "BACKGROUND"
     ],
     "resources": {
       "media": [
@@ -91,6 +92,12 @@
           "type": "png",
           "name": "IMG_STATUS_LAST",
           "file": "images/status_last.png"
+        },
+        {
+          "type": "png",
+          "name": "IMG_RECENT",
+          "file": "images/recent.png",
+          "targetPlatforms": ["emery", "gabbro"]
         },
         {
           "type": "font",

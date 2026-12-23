@@ -1,5 +1,31 @@
 # Changelog
 
+## 2.13.0
+
+- **Start screen with buttons** (Pebble Time 2 and Pebble Round 2): a large
+  **Stop** / **Start again** button at the bottom and a smaller one, a list with a
+  clock, for the recent activities. An arrow after the project says that it can
+  be chosen. A tap on the header no longer does anything, a tap on the elapsed
+  time opens the activity list instead of the stop menu, and swiping up opens
+  the list too. The buttons of the watch do what they did. Watches without a
+  touchscreen, or with touch switched off, keep the plain card.
+- **Another customer, without knowing the trick.** The project list starts with a
+  row **Other customer...** (only when there is more than one), and on the start
+  screen a tap on the customer opens the customer list. Until now only a long
+  press led there. The project list opens on the current project.
+- **First Pebble (aplite): no more running out of memory.** With the recent list
+  open there were some 12 bytes left, and the app could close by itself. Smaller
+  message buffers, one font fewer and no second copy of the customer names leave
+  about 900. The status icon in the corner is back too.
+- **Touch on the Pebble Round 2.** It was only switched on for the Time 2.
+
+## 2.12.0
+
+- **Dark background** (phone settings): light, dark, or following the
+  watch's own Dark Mode (Settings > Themes), also when a schedule switches it. Following needs
+  PebbleOS 4.47; on an older watch the background then stays light. Default: light, as before.
+  Not on the first Pebble (aplite), which has no memory left for it.
+
 ## 2.11.1
 
 - **Kimai plugin.** The `.pbw` now carries a plugin for the Pebble app 2.0: a

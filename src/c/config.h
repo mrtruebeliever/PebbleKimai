@@ -14,7 +14,8 @@
 // 10 was PERSIST_TOUCH (Clay touch toggle, removed once SDK 4.33 made touch a
 // system-wide watch setting). Do not reuse.
 #define PERSIST_TIMER_SOUND   11
-// (next free persist key: 12)
+#define PERSIST_BACKGROUND    12
+// (next free persist key: 13)
 
 // AppMessage in/outbox for the Kimai companion protocol.
 
