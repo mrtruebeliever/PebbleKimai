@@ -73,4 +73,4 @@ Works on Pebble Time / Time 2 (Basalt, Chalk, Emery), the Pebble Round 2
 all captured against dummy data, not a real Kimai instance; the same seven
 for the Round 2 in store/screenshots/gabbro/ and the 2 Duo in
 store/screenshots/flint/)
-**Demo:** store/pebblekimai-demo.gif
+**Demo:** store/emery_pebblekimai-demo.gif
